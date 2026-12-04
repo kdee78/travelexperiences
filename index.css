@@ -1,0 +1,320 @@
+/* -------------------------
+   BASIC PAGE SETTINGS
+   ------------------------- */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+
+/* -------------------------
+   HEADER
+   ------------------------- */
+
+header {
+    background-color: #3f4852;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 12px 20px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+
+/* -------------------------
+   DESKTOP NAVIGATION
+   ------------------------- */
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 10px;
+}
+
+nav a:hover,
+nav a.active_nav {
+    background-color: #66717d;
+}
+
+
+/* -------------------------
+   HAMBURGER MENU
+   ------------------------- */
+
+/* Hide checkbox. */
+
+#hamburger_checkbox {
+    display: none;
+}
+
+
+/* Hide hamburger on desktop. */
+
+#hamburger_menu {
+    display: none;
+}
+
+
+/* Three hamburger lines. */
+
+.hamburger_bar {
+    display: block;
+
+    width: 26px;
+    height: 3px;
+
+    background-color: white;
+
+    margin: 5px 0;
+}
+
+
+/* -------------------------
+   SCREEN READER TEXT
+   ------------------------- */
+
+.sr-only {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+
+    clip: rect(0, 0, 0, 0);
+
+    white-space: nowrap;
+
+    border: 0;
+}
+
+
+/* -------------------------
+   MAIN DESKTOP LAYOUT
+   ------------------------- */
+
+main {
+    display: flex;
+
+    width: 100%;
+
+    padding: 16px;
+
+    gap: 16px;
+}
+
+
+/* -------------------------
+   LEFT SIDEBAR
+   ------------------------- */
+
+aside {
+    width: 30%;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 15px;
+}
+
+aside a {
+    display: block;
+
+    width: 100%;
+
+    padding: 8px;
+
+    text-align: center;
+
+    color: #0000ee;
+
+    text-decoration: underline;
+}
+
+aside a:hover {
+    background-color: #e5e5e5;
+}
+
+
+/* -------------------------
+   HERO IMAGE
+   ------------------------- */
+
+.hero {
+    width: 70%;
+
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+}
+
+
+/* Picture fills hero container. */
+
+.hero picture {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+}
+
+
+/* Image fills picture container. */
+
+.hero img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+
+/* -------------------------
+   INTRODUCTION
+   ------------------------- */
+
+.intro {
+    text-align: center;
+
+    padding: 10px 20px 20px;
+}
+
+.intro p {
+    margin: 10px 0;
+}
+
+
+/* -------------------------
+   FOOTER
+   ------------------------- */
+
+footer {
+    background-color: #3f4852;
+
+    color: white;
+
+    text-align: center;
+
+    padding: 15px;
+}
+
+footer p {
+    margin: 0;
+}
+
+
+/* =================================
+   MOBILE LAYOUT
+   BELOW 768px
+   ================================= */
+
+@media only screen and (max-width: 767px) {
+
+
+    /* Allow mobile header to wrap. */
+
+    header {
+        flex-wrap: wrap;
+    }
+
+
+    /* Show hamburger menu. */
+
+    #hamburger_menu {
+        display: block;
+        cursor: pointer;
+    }
+
+
+    /* Hide normal navigation initially. */
+
+    nav {
+        display: none;
+
+        flex-direction: column;
+
+        width: 100%;
+
+        gap: 0;
+
+        margin-top: 10px;
+    }
+
+
+    /* Mobile navigation links. */
+
+    nav a {
+        display: block;
+
+        width: 100%;
+
+        padding: 10px;
+    }
+
+
+    /* Show navigation after hamburger click. */
+
+    #hamburger_checkbox:checked ~ nav {
+        display: flex;
+    }
+
+
+    /* Stack sidebar and hero vertically. */
+
+    main {
+        display: block;
+
+        padding: 12px;
+    }
+
+
+    /* External links above image. */
+
+    aside {
+        width: 100%;
+
+        padding: 10px;
+
+        margin-bottom: 10px;
+    }
+
+
+    /* Hero image full mobile width. */
+
+    .hero {
+        width: 100%;
+    }
+
+
+    /* Smaller introduction spacing. */
+
+    .intro {
+        padding: 10px 12px 20px;
+    }
+
+}

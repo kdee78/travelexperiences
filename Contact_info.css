@@ -1,0 +1,333 @@
+/* Contact page styles: header, navigation, form and button */
+
+
+/* Whole page */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+}
+
+
+/* Header */
+header {
+    position: relative;
+    background-color: #3f4852;
+    color: white;
+    padding: 8px 16px;
+}
+
+
+/* Header title */
+header h1 {
+    margin: 0 0 16px 0;
+    color: white;
+}
+
+
+/* Hide hamburger checkbox */
+#hamburger_checkbox {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+/* Hide hamburger menu on desktop */
+#hamburger_menu {
+    display: none;
+}
+
+
+/* Hide accessibility text visually */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    white-space: nowrap;
+    border: 0;
+    clip-path: inset(50%);
+}
+
+
+/* Desktop navigation */
+nav {
+    display: flex;
+    gap: 8px;
+}
+
+
+/* Navigation links */
+nav a {
+    display: block;
+    padding: 10px 14px;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+
+/* Navigation hover and current page */
+nav a:hover,
+nav a:focus,
+nav a.active_nav {
+    background-color: #66717d;
+    color: white;
+}
+
+
+/* Main content */
+main {
+    padding: 16px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* Contact page text */
+.contact-main {
+    text-align: justify;
+}
+
+
+/* Section headings */
+h2 {
+    margin: 24px 0 16px 0;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 1.3;
+    color: #222;
+}
+
+
+/* Smaller headings */
+h3 {
+    margin: 16px 0 8px 0;
+    font-weight: 600;
+    font-size: 22px;
+    color: #333;
+}
+
+
+/* Align contact information and form */
+.contact-main p,
+.contact-main address,
+.contact-main form,
+.contact-main .copyright-block {
+    text-align: left;
+}
+
+
+/* Form container */
+form {
+    max-width: 700px;
+    width: 100%;
+    margin: 16px auto;
+    background-color: #fafafa;
+    padding: 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+
+/* Remove fieldset border */
+fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+
+/* Field labels */
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: 600;
+    color: #333;
+}
+
+
+/* Name, email and message fields */
+input[type="text"],
+input[type="email"],
+textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 4px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+}
+
+
+/* Active field */
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+    border-color: #f44336;
+    outline: none;
+    box-shadow: 0 0 5px rgba(244, 67, 54, 0.3);
+}
+
+
+/* Message box */
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+
+/* Submit button */
+input[type="submit"] {
+    margin-top: 16px;
+    padding: 12px 20px;
+    background-color: darkslategrey;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+
+/* Bright red submit button on hover */
+input[type="submit"]:hover {
+    background-color: #ff0000;
+    color: white;
+}
+
+
+/* Submit button keyboard focus */
+input[type="submit"]:focus {
+    background-color: #ff0000;
+    color: white;
+    outline: 2px solid #990000;
+    outline-offset: 2px;
+}
+
+
+/* Disabled fields */
+input[disabled],
+textarea[disabled] {
+    background-color: #eee;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+
+/* Contact address */
+address {
+    font-style: normal;
+    line-height: 1.6;
+    margin: 16px 0;
+}
+
+
+/* Email and phone links */
+address a {
+    color: #f44336;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+
+/* Email and phone link hover */
+address a:hover,
+address a:focus {
+    text-decoration: underline;
+    color: #d32f2f;
+}
+
+
+/* MOBILE NAVIGATION - 768px AND BELOW */
+@media screen and (max-width: 768px) {
+
+    header {
+        position: relative;
+        padding: 16px;
+    }
+
+    header h1 {
+        margin: 0;
+        padding-right: 60px;
+        font-size: 28px;
+    }
+
+    /* Show hamburger on mobile */
+    #hamburger_menu {
+        display: flex;
+        position: absolute;
+        top: 18px;
+        right: 16px;
+        width: 42px;
+        height: 36px;
+        margin: 0;
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+        cursor: pointer;
+    }
+
+    /* Three hamburger lines */
+    .hamburger_bar {
+        display: block;
+        width: 32px;
+        height: 4px;
+        background-color: white;
+        border-radius: 2px;
+    }
+
+    /* Hide navigation until hamburger is selected */
+    nav {
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        margin-top: 16px;
+    }
+
+    nav a {
+        display: block;
+        width: 100%;
+        padding: 12px;
+        box-sizing: border-box;
+    }
+
+    /* Open navigation */
+    #hamburger_checkbox:checked ~ nav {
+        display: flex;
+    }
+
+    /* Mobile form */
+    main {
+        padding: 12px;
+    }
+
+       form {
+        width: 100%;
+        margin: 12px auto;
+    }
+}
+
+/* Footer */
+footer {
+    background-color: #3f4852;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 15px 20px;
+    text-align: center;
+}
+
+footer p {
+    margin: 5px 0;
+    color: white;
+    font-size: 16px;
+    line-height: 1.5;
+}

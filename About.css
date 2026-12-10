@@ -1,0 +1,246 @@
+/* About page styles. */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+
+/* Header. */
+header {
+    background-color: #3f4852;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    font-family: Arial, sans-serif;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 24px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+}
+
+/* Navigation. */
+nav {
+    display: flex;
+    gap: 20px;
+    font-family: Arial, sans-serif;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 10px;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+}
+
+
+/* Hide checkbox. */
+#hamburger_checkbox {
+    display: none;
+}
+
+
+/* Hide hamburger on larger screens. */
+#hamburger_menu {
+    display: none;
+}
+
+
+/* Three lines that make the hamburger icon. */
+.hamburger_bar {
+    display: block;
+    width: 26px;
+    height: 3px;
+    background-color: white;
+    margin: 5px 0;
+}
+
+
+/* Hide screen reader text visually. */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* About page styles: stacked cards, then a 2-by-2 grid. */
+
+/* Card headings. */
+h2 {
+    font-family: Arial, sans-serif;
+    font-size: 24px;
+    font-weight: normal;
+    text-align: center;
+}
+
+
+/* Paragraph size. */
+p {
+    font-size: 18px;
+}
+
+
+/* Text cards directly inside main. */
+main > div {
+    background-color: #E3DFDE; /* pale background */
+    border-radius: 10px; /* rounded corners */
+    font-size: 30px; /* large text */
+    padding: 20px; /* inner spacing */
+    text-align: left; /* align text left */
+}
+
+
+/* Card source links. */
+main > div > a {
+    color: #ff5100; /* orange links */
+    font-size: 18px; /* link size */
+}
+
+
+/* Source link hover style. */
+main > div > a:hover {
+    background-color: #4B3C35; /* dark brown background */
+    color: #E3DFDE; /* light text */
+}
+
+
+/* Source link keyboard focus style. */
+main > div > a:focus {
+    background-color: #4B3C35;
+    color: #E3DFDE;
+    outline: none; /* remove default outline */
+}
+
+
+/* Name the grid areas for card placement. */
+#container1 {
+    background-color: #fafafa; /* near-white background */
+    color: #2d2d2d; /* dark text */
+    grid-area: area1; /* use area1 */
+    text-align: left; /* align text to the left */
+}
+
+
+#container2 {
+    grid-area: area2;
+    background-color: #fafafa;
+    color: #2d2d2d;
+    text-align: left;
+}
+
+
+#container3 {
+    grid-area: area3;
+    background-color: #fafafa;
+    color: #2d2d2d;
+    text-align: left;
+}
+
+
+/* Photo and caption card. */
+#container4 {
+    grid-area: area4;
+    background-color: #fafafa;
+    color: #2d2d2d;
+    text-align: center; /* centre caption */
+    display: flex; /* use flexbox */
+    flex-direction: column; /* stack contents vertically */
+    align-items: center; /* centre horizontally */
+    justify-content: center; /* centre vertically */
+}
+
+
+/* Fit the image inside its card. */
+#container4 img {
+    max-width: 100%; /* limit to card width */
+    height: auto; /* keep proportions */
+    border-radius: 8px; /* rounded corners */
+    margin-bottom: 10px; /* space below image */
+}
+
+
+/* Paragraphs in the image card. */
+#container4 p {
+    font-size: 24px; /* larger text */
+    font-weight: bold; /* bold text */
+    margin: 10px 0; /* vertical spacing */
+}
+
+
+/* Stack cards in one column. */
+main {
+    display: grid; /* use grid */
+    grid-template-areas: /* define card positions */
+        'area1'
+        'area2'
+        'area3'
+        'area4'; /* one card per row */
+    grid-template-columns: auto; /* one automatic column */
+    grid-template-rows: auto; /* rows fit content */
+    grid-gap: 20px; /* gap between cards */
+    padding: 20px; /* grid padding */
+}
+
+
+/* Use a 2-by-2 grid from 992px. */
+@media only screen and (min-width: 992px) {
+    main {
+        grid-template-areas:
+            'area1 area2' /* top row: cards 1 and 2 */
+            'area3 area4'; /* bottom row: cards 3 and 4 */
+    }
+}
+
+
+/* Image caption. */
+figcaption {
+    font-size: 15px;
+}
+
+
+/* Mobile navigation below 768px. */
+@media only screen and (max-width: 767px) {
+
+    header {
+        flex-wrap: wrap;
+    }
+
+    #hamburger_menu {
+        display: block;
+        cursor: pointer;
+    }
+
+    nav {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        gap: 0;
+        margin-top: 10px;
+    }
+
+    nav a {
+        display: block;
+        width: 100%;
+        padding: 10px;
+    }
+
+    #hamburger_checkbox:checked ~ nav {
+        display: flex;
+    }
+}
